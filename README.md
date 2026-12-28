@@ -2,6 +2,8 @@
 
 在本机查看 AI 助手**每轮用了多少 token、输出有多快**。想知道一次回复为什么慢，可以展开看每次调用，也可以用相同的提示词对比几个模型的首响应和输出速度。
 
+**[下载 Mac 安装包 · Apple Silicon](https://github.com/YxzRainy/TokenSpeed/releases/download/v0.1.0/TokenSpeed-0.1.0-macOS-arm64.dmg)**　[版本说明与校验文件](https://github.com/YxzRainy/TokenSpeed/releases/tag/v0.1.0)
+
 [快速安装](#快速安装) · [本地演示](#本地演示) · [查看对话](#查看对话) · [接入自己的-api](#接入自己的-api) · [常见问题](#常见问题) · [MIT 许可](LICENSE)
 
 ![Agent 面板展示最近一轮输出速度、近 10 轮平均、今日用量和逐轮记录](docs/images/agent.png)
@@ -9,6 +11,20 @@
 图中这轮输出了 **3,680 tokens**，用时 **42.50 秒**，平均 **86.6 tok/s**，比此前 10 轮的均速快 **21.8%**。本文截图使用虚构会话与本机模拟接口，数值只用于说明读法。
 
 ## 快速安装
+
+### Mac 安装包
+
+适用于 **Apple 芯片的 Mac，macOS 13 或更高版本**。无需下载源码，也不用安装 Python、Node.js、uv 或 Git。点击屏幕左上角的苹果菜单，选择「关于本机」即可查看芯片和系统版本。
+
+1. [下载 TokenSpeed 0.1.0](https://github.com/YxzRainy/TokenSpeed/releases/download/v0.1.0/TokenSpeed-0.1.0-macOS-arm64.dmg)，双击打开 `.dmg`。
+2. 把 **TokenSpeed** 拖到右侧的「应用程序」文件夹，然后推出磁盘映像。
+3. 从「应用程序」双击 **TokenSpeed**。控制台会在独立窗口中打开。想先体验功能，可以直接进入「API 测速」→「本地演示」。
+
+> 首版使用本地临时签名，未获得 Apple Developer ID 签名和公证。首次打开可能受 macOS 拦截。请确认下载来源并核对 [SHA-256](https://github.com/YxzRainy/TokenSpeed/releases/download/v0.1.0/TokenSpeed-0.1.0-macOS-arm64.dmg.sha256)，再参阅 [Apple 的安全打开说明](https://support.apple.com/zh-cn/102445)。如果提示应用会损坏电脑或文件已损坏，请停止安装。
+
+关闭窗口或按 `⌘Q` 会停止本地服务。通过「显示」→「在浏览器中打开」可以查看实际地址。安装包不含可选的 GuideLLM 压测引擎。Intel Mac 可使用下方源码方式。详见 [Mac 版安装与构建指南](docs/macos.md)。
+
+### 从源码运行
 
 以下步骤已在 macOS 上验证。准备好 [Git](https://git-scm.com/downloads)、[uv](https://docs.astral.sh/uv/getting-started/installation/) 和 [Node.js 22](https://nodejs.org/)（含 npm）。Python 3.12 由 uv 管理。如果已经安装 Homebrew，可以用下面两行准备环境。
 
@@ -98,7 +114,9 @@ cd TokenSpeed
 
 ## 更新与开发
 
-停止服务后，在项目目录更新源码、同步前端依赖并重新启动。
+使用安装包时，先退出 TokenSpeed，再从 [Releases](https://github.com/YxzRainy/TokenSpeed/releases) 下载新版替换应用。本机数据库与应用分开存放。
+
+使用源码时，停止服务后在项目目录更新、同步前端依赖并重新启动。
 
 ```bash
 git pull --ff-only
