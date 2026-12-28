@@ -125,4 +125,4 @@ uv run --locked pytest -q
 
 ## 许可证
 
-TokenSpeed 使用 [MIT 许可证](LICENSE)。可选的 [GuideLLM](https://github.com/vllm-project/guidellm) 子模块沿用上游 Apache-2.0 许可证。
+TokenSpeed 使用 [MIT 许可证](LICENSE)。可选的 [GuideLLM](https://github.com/vllm-project/guidellm) 子模块沿用上游 Apache-2.0 许可证，见 [第三方声明](THIRD_PARTY_NOTICES.md)。
