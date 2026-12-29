@@ -309,7 +309,7 @@ h1 {
 }
 figcaption, .hint { text-align: center; text-wrap: pretty; }
 figcaption { margin-top: 22px; font-size: 15px; font-variant-numeric: tabular-nums; }
-figcaption span { white-space: nowrap; }
+figcaption span, .answer span { white-space: nowrap; }
 .hint { margin-top: 6px; font-size: 13px; color: var(--muted); }
 
 /* The image fits the desktop and can pan at reading size on a phone. */

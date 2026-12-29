@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="免费下载 TokenSpeed Mac 版。在本机查看每轮 AI 对话的 Token 用量和输出速度，对比不同模型的首响应时间。适用于 Apple 芯片和 macOS 13 及以上版本。">
+  <meta name="description" content="免费下载 TokenSpeed Mac 版。用现有的 ChatGPT 订阅在本机测速，查看 Codex、Claude Code 等客户端每轮对话的输出速度和 Token 用量。适用于 Apple 芯片和 macOS 13 及以上版本。">
   <meta property="og:title" content="TokenSpeed · Mac 版下载">
-  <meta property="og:description" content="查看 AI 输出速度和 Token 用量，在本机对比模型响应时间。">
+  <meta property="og:description" content="用现有的 ChatGPT 订阅在本机测速，查看每轮对话的输出速度和 Token 用量。">
   <meta property="og:image" content="https://yxzrainy.github.io/TokenSpeed/images/agent.png">
   <meta property="og:url" content="https://yxzrainy.github.io/TokenSpeed/">
   <meta property="og:type" content="website">
-  <title>TokenSpeed · AI 输出速度与 Token 用量监测工具 | Mac 版下载</title>
+  <title>TokenSpeed · 本机订阅测速与 Token 用量 | Mac 版下载</title>
   <link rel="icon" href="images/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/app-icon.png">
   <link rel="preload" as="image" fetchpriority="high"
         imagesrcset="images/mark-small.webp 640w, images/mark.webp 1150w"
         imagesizes="(max-width: 767px) min(81vw, 360px), min(42vw, 540px)">
-  <link rel="stylesheet" href="site.css?v=2">
+  <link rel="stylesheet" href="site.css?v=3">
   <noscript><style>.switch { display: none; } figure + figure { margin-top: 2rem; }</style></noscript>
   <script src="site.js?v=2" defer></script>
 </head>
@@ -50,7 +50,7 @@
           <span>Apple Silicon</span><span>macOS 13+</span>
         </div>
         <h1 id="hero-title">TokenSpeed</h1>
-        <p>在本机查看 AI 输出速度和 Token 用量，<br>用同一段提示词对比不同模型的响应时间。</p>
+        <p>用现有的 ChatGPT 订阅在本机测速，<br>查看每轮对话的输出速度和 Token 用量。</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/YxzRainy/TokenSpeed/releases/download/v0.1.0/TokenSpeed-0.1.0-macOS-arm64.dmg" download>
             <svg aria-hidden="true"><use href="images/icons.svg?v=2#apple"/></svg>
@@ -79,7 +79,7 @@
           <svg aria-hidden="true"><use href="images/icons.svg?v=2#chart-pie-slice"/></svg>用量明细
         </button>
         <button type="button" aria-controls="bench">
-          <svg aria-hidden="true"><use href="images/icons.svg?v=2#gauge"/></svg>API 测速
+          <svg aria-hidden="true"><use href="images/icons.svg?v=2#gauge"/></svg>订阅测速
         </button>
       </div>
       <div class="gallery">
@@ -98,10 +98,10 @@
           <figcaption>按模型查看今日用量。输入 Token 数包含缓存命中的部分。</figcaption>
         </figure>
         <figure id="bench">
-          <a class="shot" href="images/benchmark.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看 API 测速截图">
-            <img src="images/benchmark.png" alt="API 测速面板对比三个本地模拟模型的首响应时间和输出均速" width="1800" height="1050" loading="lazy" fetchpriority="low">
+          <a class="shot" href="images/subscription.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看订阅测速截图">
+            <img src="images/subscription.png" alt="ChatGPT 订阅测速结果，显示本次请求的平均输出速度、耗时和输出 Token 数" width="1360" height="516" loading="lazy" fetchpriority="low">
           </a>
-          <figcaption>向三个模拟模型发送同一段提示词，对比首响应时间和输出速度。</figcaption>
+          <figcaption>用本机订阅发送一次测试请求，耗时包含启动和等待时间。</figcaption>
         </figure>
       </div>
       <p class="hint">截图为演示数据，点击图片可放大。</p>
@@ -166,15 +166,18 @@
             </div>
         </details>
         <details>
-          <summary>没有 API Key 可以用吗？</summary>
+          <summary>怎么用本机订阅测速？</summary>
           <div class="answer">
-              <div><p>可以。查看本机记录或进入「API 测速 → 本地演示」都不需要 API Key。连接真实模型时需要配置相应的访问凭据，测速会消耗该服务的额度。</p></div>
+            <div>
+              <p>先用 ChatGPT 账号登录本机的 <span>Codex CLI</span>，无需配置 <span>API Key</span>。打开 TokenSpeed，在「Agent」中选择「ChatGPT」，点击<span>「更多操作」</span>→<span>「单次订阅测速」</span>→<span>「开始测速」。</span></p>
+              <p>查看已有记录不消耗额度。主动测速会使用订阅额度。</p>
             </div>
+          </div>
         </details>
         <details>
           <summary>对话和用量数据保存在哪里？</summary>
           <div class="answer">
-              <div><p>应用在 Mac 本机保存用量、耗时等测量记录，测量历史不保存提示词和模型输出全文。用真实模型测速时，请求会发送给你选择的服务商。<a href="https://github.com/YxzRainy/TokenSpeed#数据与隐私">数据与隐私</a></p></div>
+              <div><p>应用在 Mac 本机保存用量、耗时等测量记录，测量历史不保存提示词和模型输出全文。单次订阅测速时，Codex CLI 会向 OpenAI 发送预设的测试提示词。<a href="https://github.com/YxzRainy/TokenSpeed#数据与隐私">数据与隐私</a></p></div>
             </div>
         </details>
       </div>
