@@ -297,6 +297,7 @@ h1 {
 .switch small { font-size: clamp(14px, 1.17vw, 16px); color: var(--muted); text-wrap: balance; }
 .switch button[aria-selected="true"] { color: var(--green); }
 .gallery {
+  --shadow: #00000014;
   display: grid;
   isolation: isolate;
   background: var(--surface);
@@ -313,20 +314,22 @@ h1 {
 }
 #speed {
   position: relative;
+  background: white;
   overflow: hidden;
 }
 #speed::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: #dcefe7a3;
+  background: #e4e4e494;
   pointer-events: none;
   opacity: 0;
 }
 #speed[inert]::after { opacity: 1; }
-#speed[inert] img { filter: blur(2.3px); }
+#speed[inert] img { filter: grayscale(1) blur(2.3px); }
 @media (prefers-color-scheme: dark) {
-  #speed::after { background: #0b221d73; }
+  .gallery { --shadow: #000c; }
+  #speed::after { background: #30303099; }
 }
 /* A single surface keeps the dashboard from flashing through a tab change. */
 .sheets {
@@ -336,7 +339,7 @@ h1 {
   aspect-ratio: 1025 / 448;
   background: white;
   border-radius: clamp(6px, 1vw, 12px);
-  box-shadow: 0 16px 44px -8px #0b30293d, 0 2px 8px #0b302917;
+  box-shadow: 0 16px 44px -8px #0003, 0 2px 8px #00000012;
   position: relative;
   overflow: hidden;
 }
@@ -398,7 +401,7 @@ h1 {
   .switch button span { font-size: 14px; }
   .gallery { border-radius: 9px; }
   .hint { font-size: 12px; }
-  #speed[inert] img { filter: blur(1.3px); }
+  #speed[inert] img { filter: grayscale(1) blur(1.3px); }
 }
 
 /* The image fits the desktop and can pan at reading size on a phone. */
@@ -416,9 +419,9 @@ html:has(#viewer[open]) { overflow: hidden; }
   border-radius: 16px;
   color: var(--ink);
   background: var(--surface);
-  box-shadow: 0 18px 72px #03181045;
+  box-shadow: 0 18px 72px #00000045;
 }
-#viewer::backdrop { background: #071a16a6; opacity: 0; }
+#viewer::backdrop { background: #0009; opacity: 0; }
 #viewer.visible::backdrop { opacity: 1; }
 .viewer-tools, .viewer-tools a, .viewer-tools button { display: flex; align-items: center; }
 .viewer-tools {
