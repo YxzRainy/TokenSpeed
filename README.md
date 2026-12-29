@@ -4,6 +4,15 @@
 
 **[下载 Mac 安装包 · Apple Silicon](https://github.com/YxzRainy/TokenSpeed/releases/download/v0.1.0/TokenSpeed-0.1.0-macOS-arm64.dmg)**　[版本说明与校验文件](https://github.com/YxzRainy/TokenSpeed/releases/tag/v0.1.0)
 
+> [!IMPORTANT]
+> **Mac 首次打开** · 本版仅使用临时签名，未经 Apple 公证。
+>
+> 1. 双击打开 DMG，把 TokenSpeed 拖入「应用程序」。推出磁盘映像，再从「应用程序」双击 TokenSpeed。
+> 2. 若提示「无法验证开发者」，请先确认下载来源可信，并[核对 SHA-256](docs/macos.md#首次打开和校验)。
+> 3. 核对无误后，前往 **系统设置 → 隐私与安全性**，向下滚动，找到 TokenSpeed，点击 **「仍要打开」** 并按提示确认。
+>
+> 之后通常可以直接双击打开。若提示应用已损坏或将损坏电脑，**请停止安装**。[Apple 安全说明](https://support.apple.com/zh-cn/102445)
+
 [快速安装](#快速安装) · [本地演示](#本地演示) · [查看对话](#查看对话) · [接入自己的-api](#接入自己的-api) · [常见问题](#常见问题) · [MIT 许可](LICENSE)
 
 ![Agent 面板展示最近一轮输出速度、近 10 轮平均、今日用量和逐轮记录](docs/images/agent.png)
@@ -20,7 +29,7 @@
 2. 把 **TokenSpeed** 拖到右侧的「应用程序」文件夹，然后推出磁盘映像。
 3. 从「应用程序」双击 **TokenSpeed**。控制台会在独立窗口中打开。想先体验功能，可以直接进入「API 测速」→「本地演示」。
 
-> 首版使用本地临时签名，未获得 Apple Developer ID 签名和公证。首次打开可能受 macOS 拦截。请确认下载来源并核对 [SHA-256](https://github.com/YxzRainy/TokenSpeed/releases/download/v0.1.0/TokenSpeed-0.1.0-macOS-arm64.dmg.sha256)，再参阅 [Apple 的安全打开说明](https://support.apple.com/zh-cn/102445)。如果提示应用会损坏电脑或文件已损坏，请停止安装。
+> **首次打开时提示「无法验证开发者」？** 确认来源可信并核对 [SHA-256 校验文件](https://github.com/YxzRainy/TokenSpeed/releases/download/v0.1.0/TokenSpeed-0.1.0-macOS-arm64.dmg.sha256) 后，前往 **系统设置 → 隐私与安全性**，找到 TokenSpeed，点击 **「仍要打开」**。若提示应用已损坏或将损坏电脑，请停止安装。
 
 关闭窗口或按 `⌘Q` 会停止本地服务。通过「显示」→「在浏览器中打开」可以查看实际地址。安装包不含可选的 GuideLLM 压测引擎。Intel Mac 可使用下方源码方式。详见 [Mac 版安装与构建指南](docs/macos.md)。
 
