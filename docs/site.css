@@ -17,7 +17,7 @@
   --shadow: #1345321c;
   --ring: #07805f;
   --gutter: clamp(24px, 6vw, 96px);
-  --nav: 76px;
+  --nav: clamp(60px, 7.25svh, 76px);
   --settle: cubic-bezier(.2, .75, .25, 1);
   --release: cubic-bezier(.2, .95, .26, 1.06);
   --warning: #944419;
@@ -58,7 +58,10 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible, .verify-button:focus-within { outline: 3px solid var(--ring); outline-offset: 4px; }
 ::selection { color: var(--on-green); background: var(--green); }
-.wrap { width: min(1160px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.wrap {
+  width: min(100% - 2 * var(--gutter), clamp(916px, 110svh, 1160px));
+  margin-inline: auto;
+}
 .skip {
   position: fixed;
   z-index: 2;
@@ -130,14 +133,24 @@ nav { height: var(--nav); gap: 38px; font-size: 15px; font-weight: 500; }
 .github svg:first-child { font-size: 16px; }
 .github .external { width: 15px; color: var(--muted); }
 
+/* Share the space below the header, including its 1px border.
+   Let either section grow when text wraps or the window is short. */
+@media (min-width: 768px) {
+  main {
+    --overview: min(100svh - var(--nav) - 1px, 135vw, 1364px);
+    --hero-height: calc(var(--overview) * .44);
+  }
+  .hero { min-height: var(--hero-height); }
+  .preview { min-height: calc(var(--overview) - var(--hero-height)); }
+}
+
 /* The hero uses the same three rising bars as the macOS app icon. */
 .hero {
   display: grid;
   grid-template-columns: 1.07fr 1fr;
   align-items: center;
-  padding: clamp(22px, 2.6vw, 42px) 0 clamp(32px, 3vw, 48px);
 }
-.copy { padding: 24px 0; }
+.copy { padding: 16px 0; }
 .platform {
   gap: 14px;
   font-size: 14px;
@@ -158,23 +171,24 @@ nav { height: var(--nav); gap: 38px; font-size: 15px; font-weight: 500; }
 .platform svg { width: 13px; }
 .platform span + span { padding-left: 14px; border-left: 1px solid var(--strong-line); line-height: 1; }
 h1 {
-  margin: 22px 0 20px -.046em;
-  font-size: clamp(60px, 7.15vw, 96px);
+  margin-block: clamp(12px, 1.8svh, 21px);
+  margin-left: -.046em;
+  font-size: clamp(60px, 7.15vw, clamp(68px, 9.5svh, 96px));
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -.035em;
 }
 .copy p {
   color: var(--copy);
-  font-size: clamp(16px, 1.42vw, 19px);
+  font-size: clamp(16px, min(1.42vw, 2svh), 19px);
   line-height: 1.85;
   text-wrap: pretty;
 }
-.actions { gap: 14px; margin-top: clamp(25px, 2.65vw, 38px); }
+.actions { gap: 14px; margin-top: clamp(21px, 3.2svh, 38px); }
 .button {
   gap: 9px;
   justify-content: center;
-  height: 56px;
+  height: clamp(48px, 6svh, 56px);
   padding: 0 24px;
   border-radius: 14px;
   font-size: 16px;
@@ -190,6 +204,8 @@ h1 {
 .primary svg { width: 23px; height: 23px; transform: translateY(-1px); }
 .secondary { border: 1px solid var(--strong-line); background: var(--surface); }
 .art {
+  width: min(100%, max(340px, 49svh));
+  justify-self: center;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -242,15 +258,18 @@ h1 {
 /* One app window, with the two detail views layered over the dashboard. */
 .preview {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) max(27%, 15.5rem);
+  grid-template-columns: minmax(0, clamp(504px, 70svh, 67.5%)) minmax(15.5rem, 1fr);
   align-items: center;
   gap: 5.5%;
-  padding-block: clamp(52px, 5.5vw, 80px);
+  padding-block: 12px;
   border-block: 1px solid var(--line);
   scroll-margin-top: -19px;
 }
 .preview-options { grid-area: 1 / 2; }
-.preview-options h2 { margin-bottom: 24px; }
+.preview-options h2 {
+  font-size: clamp(30px, min(3vw, 4.4svh), 42px);
+  margin-bottom: clamp(14px, 2.2svh, 24px);
+}
 .preview-window { grid-area: 1 / 1; min-width: 0; }
 .switch {
   position: relative;
@@ -279,7 +298,7 @@ h1 {
   align-items: flex-start;
   justify-content: center;
   gap: 6px;
-  padding: clamp(12px, 1.4vw, 20px) 0;
+  padding: clamp(11px, 1.75svh, 20px) 0;
   padding-left: clamp(18px, 2vw, 26px);
   color: var(--ink);
   text-align: left;
@@ -369,15 +388,15 @@ h1 {
   color: var(--muted);
   font-size: 14px;
 }
-.hint { text-align: center; margin-top: 15px; font-size: 13px; color: var(--muted); }
+.hint { text-align: center; margin-top: clamp(9px, 1.25svh, 15px); font-size: 13px; color: var(--muted); }
 .answer span { white-space: nowrap; }
 
 @media (max-width: 959px) {
-  .preview { display: block; }
-  .preview-options h2 { margin-bottom: 18px; }
+  .preview { display: block; padding-block: 16px; }
+  .preview-options h2 { font-size: 24px; margin-bottom: 6px; }
   .switch {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: 0 0 20px;
+    margin: 0 0 14px;
     max-width: 26rem;
   }
   .switch::before, .switch::after { inset: auto 0 0; width: 100%; height: 1px; }
@@ -391,6 +410,20 @@ h1 {
   .switch small { display: none; }
   .gallery { border-radius: 12px; }
   .sheets { width: min(92%, 652px); }
+}
+@media (min-width: 768px) and (max-width: 959px) {
+  :root { --nav: 70px; }
+  main { --hero-height: calc(var(--overview) * .35); }
+  .hero { padding-block: 16px; }
+  .preview {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+    padding-block: 22px;
+  }
+  .preview-options h2 { font-size: 30px; }
 }
 @media (min-width: 640px) and (max-width: 959px) {
   .preview-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
@@ -639,7 +672,7 @@ footer .brand { font-size: 19px; color: var(--ink); }
   @keyframes confirm { from { transform: scale(.6); opacity: .35; } }
 }
 @media (max-width: 1023px) {
-  :root { --gutter: 4.5vw; --nav: 70px; }
+  :root { --gutter: 4.5vw; }
   .hero { grid-template-columns: 1.15fr 1fr; }
   .button { height: 50px; padding: 0 16px; font-size: 15px; }
   .art img { width: 100%; }
@@ -653,17 +686,17 @@ footer .brand { font-size: 19px; color: var(--ink); }
   .brand { gap: 8px; font-size: 21px; }
   .github { font-size: 14px; height: 38px; padding-inline: 12px; gap: 6px; }
   .links { display: none; }
-  .hero { display: flex; flex-direction: column; padding: 44px 0 20px; text-align: center; }
+  .hero { display: flex; flex-direction: column; padding: 16px 0 10px; text-align: center; }
   .copy { padding: 0; }
   .platform, .actions { justify-content: center; }
   .platform { font-size: 13px; gap: 10px; }
   .platform span + span { padding-left: 10px; }
   .platform a { padding: 3px 8px; font-size: 12px; }
-  h1 { font-size: clamp(44px, 14.5vw, 76px); margin: 18px 0 16px; }
+  h1 { font-size: clamp(44px, 14.5vw, 76px); margin: 12px 0 10px; }
   .copy p { max-width: 26em; margin-inline: auto; font-size: clamp(14px, 3.9vw, 16px); line-height: 1.85; text-wrap: balance; }
-  .actions { margin-top: 24px; gap: 10px; }
+  .actions { margin-top: 16px; gap: 10px; }
   .button { height: 50px; padding-inline: clamp(12px, 4vw, 20px); gap: 7px; border-radius: 13px; font-size: 15px; }
-  .art { width: min(90%, 360px); margin: 8px auto 0; }
+  .art { width: clamp(168px, 50svh - 240px, min(72%, 320px)); margin: 4px auto 0; }
   .split { grid-template-columns: 1fr; gap: 32px; padding-block: 52px; }
   .split h2 + p { margin-top: 12px; font-size: 16px; }
   .package { width: min(100%, 360px); margin-top: 18px; padding-right: 18px; gap: 9px; }
