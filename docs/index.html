@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="免费下载 TokenSpeed Mac 版。在本机查看每轮 AI 对话的 Token 用量和输出速度，对比不同模型的首响应时间。适用于 Apple 芯片和 macOS 13 及以上版本。">
+  <meta property="og:title" content="TokenSpeed · Mac 版下载">
+  <meta property="og:description" content="查看 AI 输出速度和 Token 用量，在本机对比模型响应时间。">
+  <meta property="og:image" content="https://yxzrainy.github.io/TokenSpeed/images/agent.png">
+  <meta property="og:url" content="https://yxzrainy.github.io/TokenSpeed/">
+  <meta property="og:type" content="website">
+  <title>TokenSpeed · AI 输出速度与 Token 用量监测工具 | Mac 版下载</title>
+  <link rel="icon" href="images/app-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/app-icon.png">
+  <link rel="preload" as="image" fetchpriority="high"
+        imagesrcset="images/mark-small.webp 640w, images/mark.webp 1150w"
+        imagesizes="(max-width: 767px) min(81vw, 360px), min(42vw, 540px)">
+  <link rel="stylesheet" href="site.css">
+  <noscript><style>.switch { display: none; } figure + figure { margin-top: 2rem; }</style></noscript>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header>
+    <nav class="wrap" aria-label="主要导航">
+      <a class="brand" href="#top" aria-label="TokenSpeed 首页">
+        <svg aria-hidden="true"><use href="images/icons.svg#mark"/></svg>TokenSpeed
+      </a>
+      <div class="links">
+        <a href="#preview">功能预览</a>
+        <a href="#install">安装指南</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <a class="github" href="https://github.com/YxzRainy/TokenSpeed" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="images/icons.svg#github"/></svg>
+        GitHub
+        <svg class="external" aria-hidden="true"><use href="images/icons.svg#arrow-up-right"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="copy">
+        <div class="platform">
+          <a href="https://github.com/YxzRainy/TokenSpeed/releases/tag/v0.1.0" aria-label="查看 v0.1.0 版本说明">
+            v0.1.0 <svg aria-hidden="true"><use href="images/icons.svg#arrow-up-right"/></svg>
+          </a>
+          <span>Apple Silicon</span><span>macOS 13+</span>
+        </div>
+        <h1 id="hero-title">TokenSpeed</h1>
+        <p>在本机查看 AI 输出速度和 Token 用量，<br>用同一段提示词对比不同模型的响应时间。</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/YxzRainy/TokenSpeed/releases/download/v0.1.0/TokenSpeed-0.1.0-macOS-arm64.dmg" download>
+            <svg aria-hidden="true"><use href="images/icons.svg#apple"/></svg>
+            免费下载 Mac 版
+          </a>
+          <a class="button secondary" href="#install">
+            <svg aria-hidden="true"><use href="images/icons.svg#book-open"/></svg>
+            首次打开指南
+          </a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <img src="images/mark.webp" alt="" width="1150" height="920" fetchpriority="high"
+             srcset="images/mark-small.webp 640w, images/mark.webp 1150w"
+             sizes="(max-width: 767px) min(81vw, 360px), min(42vw, 540px)">
+      </div>
+    </section>
+
+    <section id="preview" class="preview wrap" aria-label="功能预览">
+      <div class="switch" role="group" aria-label="切换功能预览">
+        <button type="button" aria-pressed="true" aria-controls="speed">
+          <svg aria-hidden="true"><use href="images/icons.svg#pulse"/></svg>输出速度
+        </button>
+        <button type="button" aria-pressed="false" aria-controls="usage">
+          <svg aria-hidden="true"><use href="images/icons.svg#chart-pie-slice"/></svg>用量明细
+        </button>
+        <button type="button" aria-pressed="false" aria-controls="bench">
+          <svg aria-hidden="true"><use href="images/icons.svg#gauge"/></svg>API 测速
+        </button>
+      </div>
+      <figure id="speed">
+        <a class="shot" href="images/agent.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看输出速度截图">
+          <img src="images/agent.png" srcset="images/agent-small.webp 800w, images/agent.png 1800w"
+               sizes="(max-width: 767px) 85vw, min(78vw, 1020px)" fetchpriority="low"
+               alt="Agent 面板中的输出速度曲线、今日用量和最近对话" width="1800" height="1105">
+        </a>
+        <figcaption>这轮对话用 42.50 秒输出了 3,680 个 Token，平均每秒 86.6 个。</figcaption>
+      </figure>
+      <figure id="usage">
+        <a class="shot" href="images/usage.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看今日用量截图">
+          <img src="images/usage.png" alt="今日用量按模型分列输入、缓存、输出和总 Token 数" width="1025" height="448" loading="lazy">
+        </a>
+        <figcaption>按模型查看今天的用量。输入 Token 数已包含缓存命中的部分。</figcaption>
+      </figure>
+      <figure id="bench">
+        <a class="shot" href="images/benchmark.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看 API 测速截图">
+          <img src="images/benchmark.png" alt="API 测速面板对比三个本地模拟模型的首响应时间和输出均速" width="1800" height="1050" loading="lazy">
+        </a>
+        <figcaption>向三个模拟模型发送同一段提示词，对比首响应时间和输出速度。</figcaption>
+      </figure>
+      <p class="hint">截图使用演示数据，点击可查看原图。</p>
+    </section>
+
+    <section id="install" tabindex="-1" class="wrap split" aria-labelledby="install-title">
+      <div>
+        <h2 id="install-title">安装与首次打开</h2>
+        <p>适用于配备 Apple 芯片的 Mac，<br>需运行 macOS 13 或更高版本。</p>
+        <a class="package" href="https://github.com/YxzRainy/TokenSpeed/releases/download/v0.1.0/TokenSpeed-0.1.0-macOS-arm64.dmg" download aria-label="免费下载 Mac 版，TokenSpeed 0.1.0，DMG 安装包">
+          <img src="images/app-icon.png" alt="" width="64" height="64" loading="lazy">
+          <span>TokenSpeed 0.1.0<small>DMG · 约 19 MB</small></span>
+          <svg aria-hidden="true"><use href="images/icons.svg#download-simple"/></svg>
+        </a>
+        <a class="text-link" href="https://github.com/YxzRainy/TokenSpeed#从源码运行">Intel Mac 从源码运行 <svg aria-hidden="true"><use href="images/icons.svg#arrow-up-right"/></svg></a>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>确认安装包来源</h3>
+          <p>从本项目的 <a href="https://github.com/YxzRainy/TokenSpeed/releases/tag/v0.1.0">GitHub Releases</a> 下载后，核对安装包的 SHA-256。</p>
+          <div id="verify" hidden>
+            <p>校验在浏览器本地完成，文件不会上传。</p>
+            <label class="verify-button">
+              <svg aria-hidden="true"><use href="images/icons.svg#shield-check"/></svg>
+              选择 DMG 校验
+              <input id="file" type="file" accept=".dmg" aria-describedby="check-result">
+            </label>
+            <p id="check-result" role="status"></p>
+          </div>
+          <a class="check-manual" href="https://github.com/YxzRainy/TokenSpeed/blob/v0.1.0/docs/macos.md#首次打开和校验">查看手动校验步骤</a>
+        </li>
+        <li>
+          <h3>拖入「应用程序」</h3>
+          <p>双击打开 DMG，将 TokenSpeed 拖到右侧的「应用程序」文件夹。推出磁盘映像，再从「应用程序」双击 TokenSpeed。</p>
+        </li>
+        <li>
+          <h3>如果提示「无法验证开发者」</h3>
+          <p>此版本仅使用临时签名，未经 Apple 公证。确认来源可信、校验无误后，前往 <strong>系统设置 → 隐私与安全性</strong>，向下找到 TokenSpeed，点击<strong>「仍要打开」</strong>并按提示确认。</p>
+          <p class="safety">如果校验不符，或系统提示应用已损坏或将损坏电脑，请停止安装。<a href="https://support.apple.com/zh-cn/102445">Apple 官方说明</a></p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="faq" class="wrap split" aria-labelledby="questions">
+      <div>
+        <h2 id="questions">常见问题</h2>
+        <a class="text-link" href="https://github.com/YxzRainy/TokenSpeed#readme">查看完整文档 <svg aria-hidden="true"><use href="images/icons.svg#arrow-up-right"/></svg></a>
+      </div>
+      <div class="answers">
+        <details>
+          <summary>找不到「仍要打开」怎么办？</summary>
+          <p>先从「应用程序」尝试打开一次，再在一小时内进入「系统设置 → 隐私与安全性」，向下滚动到「安全性」。如果 Mac 由公司或学校管理，此选项可能不可用。<a href="https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac">查看 Apple 说明</a></p>
+        </details>
+        <details>
+          <summary>支持哪些 AI 客户端？</summary>
+          <p>可读取 Codex、Claude Code、Kimi Work、LM Studio 等客户端的本机记录。各客户端提供的字段不同，普通网页聊天无法据此逐轮测速。<a href="https://github.com/YxzRainy/TokenSpeed/blob/main/docs/agents.md">查看支持列表</a></p>
+        </details>
+        <details>
+          <summary>没有 API Key 可以用吗？</summary>
+          <p>可以。查看本机记录或进入「API 测速 → 本地演示」都不需要 API Key。连接真实模型时需要配置相应的访问凭据，测速会消耗该服务的额度。</p>
+        </details>
+        <details>
+          <summary>对话和用量数据保存在哪里？</summary>
+          <p>应用在 Mac 本机保存用量、耗时等测量记录，测量历史不保存提示词和模型输出全文。用真实模型测速时，请求会发送给你选择的服务商。<a href="https://github.com/YxzRainy/TokenSpeed#数据与隐私">数据与隐私</a></p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top" aria-label="TokenSpeed 回到顶部"><svg aria-hidden="true"><use href="images/icons.svg#mark"/></svg>TokenSpeed</a>
+    <a href="https://github.com/YxzRainy/TokenSpeed/releases">版本记录</a>
+    <a href="https://github.com/YxzRainy/TokenSpeed/issues">反馈问题</a>
+    <a href="https://github.com/YxzRainy/TokenSpeed/blob/main/LICENSE" lang="en">MIT License</a>
+  </footer>
+</body>
+</html>
