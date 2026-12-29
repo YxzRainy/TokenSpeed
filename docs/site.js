@@ -6,6 +6,7 @@ const views = [...switcher.querySelectorAll('button')]
 const gallery = document.querySelector('.gallery')
 const sheets = gallery.querySelector('.sheets')
 
+let onPreviewChange
 function selectView(index, animate = true) {
   if (animate && views[index].getAttribute('aria-selected') === 'true') return
   gallery.classList.toggle('switching', animate)
@@ -20,15 +21,11 @@ function selectView(index, animate = true) {
     button.setAttribute('aria-selected', String(active))
     panel.toggleAttribute('inert', !active)
   })
+  onPreviewChange?.(index)
 }
 
-const verticalTabs = matchMedia('(min-width: 960px)')
-function syncOrientation() {
-  switcher.setAttribute('aria-orientation', verticalTabs.matches ? 'vertical' : 'horizontal')
-}
 switcher.setAttribute('role', 'tablist')
-syncOrientation()
-verticalTabs.addEventListener('change', syncOrientation)
+switcher.setAttribute('aria-orientation', 'horizontal')
 views.forEach((button, index) => {
   const panel = document.getElementById(button.getAttribute('aria-controls'))
   button.id = panel.id + '-tab'
@@ -37,14 +34,11 @@ views.forEach((button, index) => {
   panel.setAttribute('aria-labelledby', button.id)
   button.addEventListener('click', () => selectView(index))
   button.addEventListener('keydown', event => {
-    const key = verticalTabs.matches
-      ? ({ ArrowUp: 'ArrowLeft', ArrowDown: 'ArrowRight' }[event.key] || event.key)
-      : event.key
     const next = {
       ArrowLeft: (index + views.length - 1) % views.length,
       ArrowRight: (index + 1) % views.length,
       Home: 0, End: views.length - 1,
-    }[key]
+    }[event.key]
     if (next === undefined || event.altKey || event.ctrlKey || event.metaKey) return
     event.preventDefault()
     selectView(next)
@@ -142,7 +136,7 @@ if (typeof viewer.showModal === 'function') {
           if (viewer.open && original.href === full.src) photo.src = full.src
         }).catch(() => { /* Keep the existing image and its original link. */ })
       }
-      opener = shot
+      opener = document.querySelector('.zoom-demo') || shot
       viewer.showModal()
       // With touch, keep the part tapped under the same relative point.
       const fraction = (point, edge, length) =>
@@ -163,13 +157,9 @@ if (typeof viewer.showModal === 'function') {
   }
 }
 
-// Reuse the exact rendered artwork as a mask, without fetching another size.
-const mark = document.querySelector('.art img')
-function matchReflection() {
-  document.querySelector('.reflection').style.setProperty('--mask', `url("${mark.currentSrc}")`)
+if (typeof mountPreview === 'function') {
+  onPreviewChange = mountPreview({ gallery, views, switcher, viewer, reducedMotion, selectView })
 }
-mark.addEventListener('load', matchReflection)
-if (mark.complete && mark.naturalWidth) matchReflection()
 
 // Keep <details> open until the last closing frame. Native disclosure hides
 // the content immediately on some WebKit versions. Reversing the same animation

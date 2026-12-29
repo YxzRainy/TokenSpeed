@@ -13,21 +13,21 @@
   <title>TokenSpeed · 本机订阅测速与 Token 用量 | Mac 版下载</title>
   <link rel="icon" href="images/app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="images/app-icon.png">
-  <link rel="preload" as="image" fetchpriority="high"
-        imagesrcset="images/mark-small.webp 640w, images/mark.webp 1150w"
-        imagesizes="(max-width: 767px) min(81vw, 360px), min(42vw, 540px)">
-  <link rel="stylesheet" href="site.css?v=7">
+  <link rel="stylesheet" href="site.css?v=9">
   <noscript><style>
     .switch { display: none; }
-    .preview, .gallery { display: block; }
+    #preview .live-focus { width: 100%; }
+    .gallery { display: block; }
     .gallery { background: none; box-shadow: none; }
     #preview .gallery .sheets { display: contents; opacity: 1; visibility: visible; }
     .sheets figure { position: static; margin-top: 2rem; }
     .sheets .shot img { border-radius: 10px; }
   </style></noscript>
-  <script src="site.js?v=3" defer></script>
+  <script src="preview.js?v=1" defer></script>
+  <script src="site.js?v=5" defer></script>
 </head>
-<body id="top">
+<body>
+  <span id="top" aria-hidden="true"></span>
   <a class="skip" href="#main">跳到主要内容</a>
   <header>
     <nav class="wrap" aria-label="主要导航">
@@ -48,7 +48,7 @@
   </header>
 
   <main id="main">
-    <section class="hero wrap" aria-labelledby="hero-title">
+    <section id="preview" class="wrap" aria-labelledby="hero-title">
       <div class="copy">
         <div class="platform">
           <a href="https://github.com/YxzRainy/TokenSpeed/releases/tag/v0.1.0" aria-label="查看 v0.1.0 版本说明">
@@ -69,58 +69,50 @@
           </a>
         </div>
       </div>
-      <div class="art" aria-hidden="true">
-        <img src="images/mark.webp" alt="" width="1150" height="920" fetchpriority="high"
-             srcset="images/mark-small.webp 640w, images/mark.webp 1150w"
-             sizes="(max-width: 767px) min(81vw, 360px), min(42vw, 540px)">
-        <span class="reflection"></span>
-      </div>
-    </section>
-
-    <section id="preview" class="preview wrap" aria-labelledby="preview-title">
-      <div class="preview-options">
-        <h2 id="preview-title">功能预览</h2>
-        <div class="switch" role="group" aria-label="切换功能预览">
-          <button type="button" aria-controls="speed" aria-labelledby="speed-label" aria-describedby="speed-note">
-            <span id="speed-label"><svg aria-hidden="true"><use href="images/icons.svg?v=2#pulse"/></svg>输出速度</span>
-            <small id="speed-note">查看每轮用时和平均输出速度。</small>
-          </button>
-          <button type="button" aria-controls="usage" aria-labelledby="usage-label" aria-describedby="usage-note">
-            <span id="usage-label"><svg aria-hidden="true"><use href="images/icons.svg?v=2#chart-pie-slice"/></svg>用量明细</span>
-            <small id="usage-note">按模型查看今天的 Token 用量。</small>
-          </button>
-          <button type="button" aria-controls="bench" aria-labelledby="bench-label" aria-describedby="bench-note">
-            <span id="bench-label"><svg aria-hidden="true"><use href="images/icons.svg?v=2#gauge"/></svg>订阅测速</span>
-            <small id="bench-note">用现有的 ChatGPT 订阅测速。</small>
-          </button>
-        </div>
-      </div>
-      <div class="preview-window">
-        <div class="gallery">
-          <figure id="speed">
-            <a class="shot" href="images/agent.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看输出速度截图">
-              <img src="images/agent.png" srcset="images/agent-small.webp 800w, images/agent.png 1800w"
-                   sizes="(max-width: 959px) 90vw, min(60vw, 790px)" fetchpriority="low"
-                   alt="输出速度曲线和最近对话。这轮用时 42.50 秒，平均每秒输出 86.6 个 Token。" width="1800" height="1105">
-            </a>
-          </figure>
-          <div class="sheets">
-            <figure id="usage" class="sheet">
-              <a class="shot" href="images/usage.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看今日用量截图">
-                <img src="images/usage.png" alt="今日用量按模型分列输入、缓存、输出和总 Token 数。输入包含缓存命中的部分。" width="1025" height="448" loading="lazy" fetchpriority="low">
-              </a>
-            </figure>
-            <figure id="bench" class="sheet">
-              <a class="shot" href="images/subscription.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看订阅测速截图">
-                <img src="images/subscription.png" alt="ChatGPT 订阅测速结果。平均每秒输出 75.2 个 Token，耗时包含启动和等待时间。" width="1360" height="516" loading="lazy" fetchpriority="low">
-              </a>
-            </figure>
+      <section class="live-focus" aria-labelledby="preview-title">
+        <div class="preview-options">
+          <h2 id="preview-title">功能预览</h2>
+          <div class="switch" role="group" aria-label="切换功能预览">
+            <button type="button" aria-controls="speed" aria-labelledby="speed-label" aria-describedby="speed-note">
+              <span id="speed-label"><svg aria-hidden="true"><use href="images/icons.svg?v=2#pulse"/></svg>输出速度</span>
+              <small id="speed-note">从最近五轮示例中查看每轮用时和平均输出速度。</small>
+            </button>
+            <button type="button" aria-controls="usage" aria-labelledby="usage-label" aria-describedby="usage-note">
+              <span id="usage-label"><svg aria-hidden="true"><use href="images/icons.svg?v=2#chart-pie-slice"/></svg>用量明细</span>
+              <small id="usage-note">按模型查看示例中的当日 Token 用量。</small>
+            </button>
+            <button type="button" aria-controls="bench" aria-labelledby="bench-label" aria-describedby="bench-note">
+              <span id="bench-label"><svg aria-hidden="true"><use href="images/icons.svg?v=2#gauge"/></svg>订阅测速</span>
+              <small id="bench-note">回放一次已完成的 ChatGPT 订阅测速，不消耗额度。</small>
+            </button>
           </div>
         </div>
-        <p class="hint">演示数据 · 点击截图放大</p>
-      </div>
+        <div class="preview-window">
+          <div class="gallery">
+            <figure id="speed">
+              <a class="shot" href="images/agent.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看输出速度截图">
+                <img src="images/agent.png" srcset="images/agent-small.webp 800w, images/agent.png 1800w"
+                     sizes="(max-width: 959px) 90vw, min(60vw, 790px)" fetchpriority="low"
+                     alt="输出速度曲线和最近对话。这轮用时 42.50 秒，平均每秒输出 86.6 个 Token。" width="1800" height="1105">
+              </a>
+            </figure>
+            <div class="sheets">
+              <figure id="usage" class="sheet">
+                <a class="shot" href="images/usage.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看今日用量截图">
+                  <img src="images/usage.png" alt="今日用量按模型分列输入、缓存、输出和总 Token 数。输入包含缓存命中的部分。" width="1025" height="448" loading="lazy" fetchpriority="low">
+                </a>
+              </figure>
+              <figure id="bench" class="sheet">
+                <a class="shot" href="images/subscription-replay.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看订阅测速截图">
+                  <img src="images/subscription-replay.png" alt="单次 ChatGPT 订阅实测。输出 1,272 个 Token，耗时 74.62 秒，平均每秒输出 17.0 个 Token。" width="1360" height="516" loading="lazy" fetchpriority="low">
+                </a>
+              </figure>
+            </div>
+          </div>
+          <p class="hint">界面预览 · 点击截图放大</p>
+        </div>
+      </section>
     </section>
-
     <section id="install" tabindex="-1" class="wrap split" aria-labelledby="install-title">
       <div>
         <h2 id="install-title">安装与首次打开</h2>
@@ -197,6 +189,90 @@
       </div>
     </section>
   </main>
+  <template id="feature-demo">
+    <div class="sample dash">
+      <div class="dash-head">
+        <strong>ChatGPT</strong><span class="listen">监听中</span>
+        <button class="more" type="button" aria-expanded="false" aria-controls="test-option" aria-label="更多操作">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="20" cy="12" r="1.9"/></svg>
+        </button>
+        <button id="test-option" class="try" type="button" inert>
+          <svg aria-hidden="true"><use href="images/icons.svg?v=2#gauge"/></svg>单次订阅测速
+        </button>
+      </div>
+      <div class="dash-body">
+        <div class="rate">
+          <div class="rate-title">
+            <b>输出速度</b><span data-context></span>
+          </div>
+          <div class="meters">
+            <div class="reading"><b data-rate></b> tok/s</div>
+            <div class="meter"><span data-kind></span><b data-output></b></div>
+            <div class="meter"><span>总耗时</span><b data-time></b></div>
+          </div>
+          <div class="plot">
+            <div class="plot-scale"><span>100</span><span>50</span><span>0</span></div>
+            <div class="plot-canvas" role="slider" tabindex="0" aria-readonly="true"
+                 aria-label="各轮输出速度，按开始时间排列" aria-valuemin="1" aria-valuemax="5" aria-valuenow="5">
+              <svg class="trace" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+                <path class="plot-grid" d="M0 0H100M0 50H100M0 100H100" vector-effect="non-scaling-stroke"/>
+                <path class="line" stroke="currentColor" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <span class="guide" hidden></span>
+              <span class="pen"><span class="probe" role="tooltip" hidden><span></span><b></b></span></span>
+              <div class="ticks" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <button class="today" type="button" aria-label="查看演示中的今日用量明细">
+          <span class="stat-label">今日用量<svg aria-hidden="true"><use href="images/icons.svg?v=2#arrow-up-right"/></svg></span>
+          <span class="today-sum"><b data-total></b> tokens</span>
+          <span class="today-meta">36 轮 · <span data-count></span> 次响应</span>
+          <span class="stat-line">输入 <b data-input></b></span>
+          <span class="stat-line">输出 <b data-sumout></b></span>
+          <span class="stat-line">缓存命中率 <b data-cache></b></span>
+        </button>
+      </div>
+      <div class="turns">
+        <b>最近对话</b>
+        <div class="turn labels"><span>模型</span><span>状态</span><span>开始时间</span><span>总计 tokens</span><span>耗时</span><span>速度 tok/s</span></div>
+        <div class="turn-list"></div>
+      </div>
+    </div>
+    <div class="sample totals">
+      <div class="sample-title"><b>今日用量</b><button class="back" type="button" aria-label="关闭用量明细，返回输出速度"></button></div>
+      <p>本机全部模型 · 输入含缓存</p>
+      <table>
+        <thead><tr><th>模型</th><th>响应</th><th>输入</th><th>其中缓存</th><th>输出</th><th>总 tokens</th></tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+    <div class="sample test">
+      <div class="sample-title"><b>ChatGPT 订阅测速</b><button class="back" type="button" aria-label="关闭订阅测速，返回输出速度"></button></div>
+      <div class="test-body">
+        <div class="test-result">
+          <div class="reading"><span>请求平均 · 含启动与等待</span><b data-bench-rate></b> tok/s</div>
+          <div class="meter"><span>耗时</span><b data-bench-time></b></div>
+          <div class="meter"><span>输出</span><b><span data-bench-count></span> <small>tokens</small></b></div>
+        </div>
+      </div>
+      <div class="test-actions">
+        <span class="test-caption" role="status">已完成</span>
+        <button type="button" class="simulate">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span>再测一次</span>
+        </button>
+      </div>
+    </div>
+    <span class="demo-tools">
+      <span>演示数据</span>
+      <button type="button" class="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path/></svg><span>暂停演示</span></button>
+      <button type="button" class="zoom-demo" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path fill="none" d="M3 8V3H8M12 3H17V8M3 12V17H8M12 17H17V12"/></svg>查看截图
+      </button>
+    </span>
+  </template>
+
   <dialog id="viewer" aria-labelledby="viewer-title">
     <div class="viewer-tools">
       <strong id="viewer-title"></strong>
