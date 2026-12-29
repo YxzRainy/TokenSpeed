@@ -12,7 +12,6 @@
   --on-green: #fbfffc;
   --wash: #e5f3ec;
   --hover: #f0f5f3;
-  --preview: #edf3f0;
   --glint: #9bf3d04d;
   --grid: #17644d1a;
   --shadow: #1345321c;
@@ -42,7 +41,6 @@
     --on-green: #082319;
     --wash: #14372d;
     --hover: #21322c;
-    --preview: #132520;
     --grid: #a4fadc24;
     --glint: #23b1893d;
     --shadow: #030e0ad1;
@@ -241,68 +239,126 @@ h1 {
   }
 }
 
-/* The stage keeps the controls steady when the screenshots change shape. */
+/* One app window, with the two detail views layered over the dashboard. */
 .preview {
-  padding: 24px clamp(32px, 4.6vw, 64px) 25px;
-  background: var(--preview);
-  border-radius: 26px;
-}
-.switch {
-  --inset: 4px;
-  position: relative;
-  isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(100%, 25rem);
-  margin: 0 auto 24px;
-  padding: var(--inset);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--ink) 5%, var(--preview));
+  grid-template-columns: minmax(0, 1fr) max(27%, 15.5rem);
+  align-items: center;
+  gap: 5.5%;
+  padding-block: clamp(52px, 5.5vw, 80px);
+  border-block: 1px solid var(--line);
+  scroll-margin-top: -19px;
 }
-.switch::before {
+.preview-options { grid-area: 1 / 2; }
+.preview-options h2 { margin-bottom: 24px; }
+.preview-window { grid-area: 1 / 1; min-width: 0; }
+.switch {
+  position: relative;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+.switch::before, .switch::after {
   content: "";
   position: absolute;
-  z-index: -1;
-  inset: var(--inset) auto var(--inset) var(--inset);
-  width: calc((100% - 2 * var(--inset)) / 3);
-  background: var(--surface);
-  border-radius: 11px;
-  box-shadow: 0 2px 5px var(--shadow);
-  transform: translateX(calc(100% * var(--index, 0)));
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--line);
+  pointer-events: none;
+}
+.switch::after {
+  background: var(--green);
+  height: calc(100% / 3);
+  width: 3px;
+  transform: translateY(calc(100% * var(--index, 0)));
 }
 .switch button {
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  gap: 8px;
-  padding: 0;
-  height: 42px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--copy);
-  border-radius: 11px;
+  gap: 6px;
+  padding: clamp(12px, 1.4vw, 20px) 0;
+  padding-left: clamp(18px, 2vw, 26px);
+  color: var(--ink);
+  text-align: left;
+}
+.switch button span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 600;
   white-space: nowrap;
+  line-height: 1.45;
 }
-.switch button[aria-selected="true"] { color: var(--green); font-weight: 600; }
-[role="tablist"] + .gallery { display: grid; }
+.switch button svg { width: 1.2em; height: 1.2em; }
+.switch small { font-size: clamp(14px, 1.17vw, 16px); color: var(--muted); text-wrap: balance; }
+.switch button[aria-selected="true"] { color: var(--green); }
 .gallery {
-  max-width: clamp(52rem, 113svh, 65rem);
-  margin-inline: auto;
+  display: grid;
+  isolation: isolate;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 22px 56px -18px var(--shadow), 0 3px 9px var(--shadow), 0 0 0 1px var(--line);
 }
-.gallery figure { grid-area: 1 / 1; min-width: 0; }
-.gallery figure[inert] { opacity: 0; visibility: hidden; pointer-events: none; }
+.gallery figure {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  border-radius: inherit;
+}
+#speed {
+  position: relative;
+  overflow: hidden;
+}
+#speed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #dcefe7a3;
+  pointer-events: none;
+  opacity: 0;
+}
+#speed[inert]::after { opacity: 1; }
+#speed[inert] img { filter: blur(2.3px); }
+@media (prefers-color-scheme: dark) {
+  #speed::after { background: #0b221d73; }
+}
+/* A single surface keeps the dashboard from flashing through a tab change. */
+.sheets {
+  grid-area: 1 / 1;
+  place-self: center;
+  width: 84%;
+  aspect-ratio: 1025 / 448;
+  background: white;
+  border-radius: clamp(6px, 1vw, 12px);
+  box-shadow: 0 16px 44px -8px #0b30293d, 0 2px 8px #0b302917;
+  position: relative;
+  overflow: hidden;
+}
+.sheets[data-view="bench"] { aspect-ratio: 1360 / 516; }
+#speed:not([inert]) + .sheets { opacity: 0; visibility: hidden; }
+.sheets[data-view="bench"] #usage,
+.sheets[data-view="usage"] #bench { opacity: 0; pointer-events: none; }
+.sheets figure { position: absolute; inset: 0; display: block; }
 .shot {
   display: grid;
   place-items: center;
+  width: 100%;
   aspect-ratio: 1800 / 1105;
-  border-radius: 15px;
+  border-radius: inherit;
   cursor: zoom-in;
 }
-.shot img {
-  width: 100%;
-  border-radius: inherit;
-  box-shadow: 0 16px 36px -10px var(--shadow), 0 2px 6px var(--shadow), 0 0 0 1px var(--line);
-}
-#usage img { width: 96%; }
-.shot[data-message] { cursor: pointer; }
+.shot img { width: 100%; border-radius: inherit; }
+#usage .shot { aspect-ratio: 1025 / 448; }
+#bench .shot { aspect-ratio: 1360 / 516; }
+.sheets .shot { border-radius: 0; }
+.gallery .shot:focus-visible { outline-offset: -4px; }
+.shot[data-message] { cursor: pointer; background: var(--surface); }
 .shot[data-message] img { visibility: hidden; grid-area: 1 / 1; }
 .shot[data-message]::before {
   content: attr(data-message);
@@ -310,10 +366,40 @@ h1 {
   color: var(--muted);
   font-size: 14px;
 }
-figcaption, .hint { text-align: center; text-wrap: pretty; }
-figcaption { margin-top: 22px; font-size: 15px; font-variant-numeric: tabular-nums; }
-figcaption span, .answer span { white-space: nowrap; }
-.hint { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.hint { text-align: center; margin-top: 15px; font-size: 13px; color: var(--muted); }
+.answer span { white-space: nowrap; }
+
+@media (max-width: 959px) {
+  .preview { display: block; }
+  .preview-options h2 { margin-bottom: 18px; }
+  .switch {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 0 20px;
+    max-width: 26rem;
+  }
+  .switch::before, .switch::after { inset: auto 0 0; width: 100%; height: 1px; }
+  .switch::after {
+    width: calc(100% / 3);
+    height: 2px;
+    transform: translateX(calc(100% * var(--index, 0)));
+  }
+  .switch button { padding: 0; align-items: center; height: 46px; }
+  .switch button span { font-size: 15px; gap: 6px; }
+  .switch small { display: none; }
+  .gallery { border-radius: 12px; }
+  .sheets { width: min(92%, 652px); }
+}
+@media (min-width: 640px) and (max-width: 959px) {
+  .preview-options { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .preview-options h2, .switch { margin: 0; }
+  .switch { width: 65%; }
+}
+@media (max-width: 480px) {
+  .switch button span { font-size: 14px; }
+  .gallery { border-radius: 9px; }
+  .hint { font-size: 12px; }
+  #speed[inert] img { filter: blur(1.3px); }
+}
 
 /* The image fits the desktop and can pan at reading size on a phone. */
 html:has(#viewer[open]) { overflow: hidden; }
@@ -503,36 +589,45 @@ footer .brand { font-size: 19px; color: var(--ink); }
   summary::after, .external, .text-link svg, .platform svg, .package svg, .secondary svg {
     transition: transform 285ms var(--release);
   }
-  .shot img { transition: transform 360ms var(--settle), box-shadow 280ms var(--settle); }
+  .gallery { transition: box-shadow 260ms var(--settle); }
+  .shot img { transition: transform 240ms var(--settle); }
   @media (hover: hover) and (pointer: fine) {
     .secondary:hover, .package:hover { transform: translateY(-1px); }
     .package:hover { box-shadow: 0 5px 14px -5px var(--shadow); }
     .package:hover svg { transform: translateY(2px); }
     .github:hover .external, .text-link:hover svg, .platform a:hover svg { transform: translate(1.5px, -1.5px); }
     .secondary:hover svg { transform: translateY(-1px) rotate(-4deg); }
-    .shot:hover img { transform: translateY(-2px); box-shadow: 0 19px 42px -8px var(--shadow), 0 3px 6px var(--shadow); }
+    .gallery:has(.shot:hover) { box-shadow: 0 24px 60px -12px var(--shadow), 0 3px 9px var(--shadow), 0 0 0 1px var(--strong-line); }
   }
   .secondary:active, .github:active, .package:active, .platform a:active, button:active,
   .verify-button:active { transform: scale(.979); transition-duration: 85ms; }
-  .shot:active img { transform: scale(.996); transition-duration: 90ms; }
+  .shot:active img { transform: scale(.997); transition-duration: 90ms; }
   .links a:active, .text-link:active, footer a:active, .brand:active { transform: translateY(1px); transition-duration: 80ms; }
   .steps a:active, .answers a:active, .viewer-tools a:active { color: var(--ink); transition-duration: 65ms; }
   .shot[data-message]::before { animation: reveal 190ms .18s both; }
-  .switch::before { transition: transform 340ms cubic-bezier(.24, .9, .24, 1.03); }
+  .switch::after { transition: transform 350ms cubic-bezier(.23, .82, .22, 1); }
+  .switch button span { transition: transform 220ms var(--settle); }
+  .switch button:active { transform: none; }
+  .switch button:active span { transform: translateY(1px); transition-duration: 70ms; }
   .gallery.arriving { animation: reveal 380ms var(--settle); }
   @keyframes reveal { from { opacity: .52; transform: translateY(6px); } }
-  .gallery.switching figure {
-    transition: opacity 190ms var(--settle), visibility 0s;
+  .gallery.switching #speed::after { transition: opacity 240ms ease; }
+  .gallery.switching #speed img { transition: filter 240ms ease, transform 250ms var(--settle); }
+  .gallery.switching .sheets {
+    transition: transform 340ms var(--settle), opacity 155ms ease-out 32ms, visibility 0s,
+                aspect-ratio var(--resize, 0s) var(--settle);
   }
-  .gallery.switching figure[inert] {
-    transition: opacity 190ms ease-in, visibility 0s 210ms;
+  .gallery.switching #speed:not([inert]) + .sheets {
+    transform: translateY(8px) scale(.96);
+    transition: transform 200ms ease, opacity 160ms ease, visibility 0s 160ms,
+                aspect-ratio 300ms var(--settle);
   }
-  .gallery.switching .shot { transition: transform 340ms var(--settle); }
-  .gallery .earlier { --offset: -14px; }
-  .gallery figure[inert] .shot { transform: translateX(var(--offset, 14px)) scale(.988); }
-  .gallery.switching figcaption { transition: transform 310ms var(--settle), opacity 140ms ease-out 80ms; }
-  .gallery.switching figure[inert] figcaption { opacity: 0; transition: opacity 110ms ease, transform 240ms var(--settle); }
-  .gallery figure[inert] figcaption { transform: translateY(4px); }
+  .gallery.swapping .sheets { --resize: 300ms; }
+  .gallery.swapping .sheet {
+    transition: opacity 160ms ease-in-out, filter 180ms ease-in-out, transform 280ms var(--settle);
+  }
+  .sheets[data-view="bench"] #usage { transform: translateY(-5px); filter: blur(2px); }
+  .sheets[data-view="usage"] #bench { transform: translateY(5px); filter: blur(2px); }
   #check-result[data-state="working"] svg { animation: spin .8s linear .12s infinite; }
   #check-result:is([data-state="success"], [data-state="error"]) svg {
     animation: confirm 300ms var(--settle);
@@ -566,13 +661,6 @@ footer .brand { font-size: 19px; color: var(--ink); }
   .actions { margin-top: 24px; gap: 10px; }
   .button { height: 50px; padding-inline: clamp(12px, 4vw, 20px); gap: 7px; border-radius: 13px; font-size: 15px; }
   .art { width: min(90%, 360px); margin: 8px auto 0; }
-  .preview { padding: 18px 13px 22px; border-radius: 20px; }
-  .switch { --inset: 3px; margin-bottom: 17px; border-radius: 12px; }
-  .switch button { height: 40px; gap: 5px; font-size: 14px; border-radius: 10px; }
-  .shot { border-radius: 8px; }
-  #usage img { width: 100%; }
-  figcaption { margin: 18px auto 0; text-wrap: balance; font-size: 14px; max-width: 28em; }
-  .hint { font-size: 12px; }
   .split { grid-template-columns: 1fr; gap: 32px; padding-block: 52px; }
   .split h2 + p { margin-top: 12px; font-size: 16px; }
   .package { width: min(100%, 360px); margin-top: 18px; padding-right: 18px; gap: 9px; }
@@ -587,9 +675,6 @@ footer .brand { font-size: 19px; color: var(--ink); }
   #faq { gap: 14px; }
   footer { flex-wrap: wrap; gap: 6px 20px; padding-block: 20px; }
   footer .brand { flex-basis: 100%; }
-}
-@media (max-width: 480px) {
-  .switch button { font-size: 13px; }
 }
 @media (max-width: 370px) {
   .button { font-size: 14px; padding-inline: 10px; }

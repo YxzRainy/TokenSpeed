@@ -16,9 +16,16 @@
   <link rel="preload" as="image" fetchpriority="high"
         imagesrcset="images/mark-small.webp 640w, images/mark.webp 1150w"
         imagesizes="(max-width: 767px) min(81vw, 360px), min(42vw, 540px)">
-  <link rel="stylesheet" href="site.css?v=4">
-  <noscript><style>.switch { display: none; } figure + figure { margin-top: 2rem; }</style></noscript>
-  <script src="site.js?v=2" defer></script>
+  <link rel="stylesheet" href="site.css?v=5">
+  <noscript><style>
+    .switch { display: none; }
+    .preview, .gallery { display: block; }
+    .gallery { background: none; box-shadow: none; }
+    #preview .gallery .sheets { display: contents; opacity: 1; visibility: visible; }
+    .sheets figure { position: static; margin-top: 2rem; }
+    .sheets .shot img { border-radius: 10px; }
+  </style></noscript>
+  <script src="site.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到主要内容</a>
@@ -70,41 +77,48 @@
       </div>
     </section>
 
-    <section id="preview" class="preview wrap" aria-label="功能预览">
-      <div class="switch" role="group" aria-label="切换功能预览">
-        <button type="button" aria-controls="speed">
-          <svg aria-hidden="true"><use href="images/icons.svg?v=2#pulse"/></svg>输出速度
-        </button>
-        <button type="button" aria-controls="usage">
-          <svg aria-hidden="true"><use href="images/icons.svg?v=2#chart-pie-slice"/></svg>用量明细
-        </button>
-        <button type="button" aria-controls="bench">
-          <svg aria-hidden="true"><use href="images/icons.svg?v=2#gauge"/></svg>订阅测速
-        </button>
+    <section id="preview" class="preview wrap" aria-labelledby="preview-title">
+      <div class="preview-options">
+        <h2 id="preview-title">功能预览</h2>
+        <div class="switch" role="group" aria-label="切换功能预览">
+          <button type="button" aria-controls="speed" aria-labelledby="speed-label" aria-describedby="speed-note">
+            <span id="speed-label"><svg aria-hidden="true"><use href="images/icons.svg?v=2#pulse"/></svg>输出速度</span>
+            <small id="speed-note">查看每轮用时和平均输出速度。</small>
+          </button>
+          <button type="button" aria-controls="usage" aria-labelledby="usage-label" aria-describedby="usage-note">
+            <span id="usage-label"><svg aria-hidden="true"><use href="images/icons.svg?v=2#chart-pie-slice"/></svg>用量明细</span>
+            <small id="usage-note">按模型查看今天的 Token 用量。</small>
+          </button>
+          <button type="button" aria-controls="bench" aria-labelledby="bench-label" aria-describedby="bench-note">
+            <span id="bench-label"><svg aria-hidden="true"><use href="images/icons.svg?v=2#gauge"/></svg>订阅测速</span>
+            <small id="bench-note">用现有的 ChatGPT 订阅测速。</small>
+          </button>
+        </div>
       </div>
-      <div class="gallery">
-        <figure id="speed">
-          <a class="shot" href="images/agent.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看输出速度截图">
-            <img src="images/agent.png" srcset="images/agent-small.webp 800w, images/agent.png 1800w"
-                 sizes="(max-width: 767px) 85vw, min(78vw, 1020px)" fetchpriority="low"
-                 alt="Agent 面板中的输出速度曲线、今日用量和最近对话" width="1800" height="1105">
-          </a>
-          <figcaption>这轮对话用时 42.50 秒，平均每秒输出 <span>86.6 个 Token。</span></figcaption>
-        </figure>
-        <figure id="usage">
-          <a class="shot" href="images/usage.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看今日用量截图">
-            <img src="images/usage.png" alt="今日用量按模型分列输入、缓存、输出和总 Token 数" width="1025" height="448" loading="lazy" fetchpriority="low">
-          </a>
-          <figcaption>按模型查看今日用量。输入 Token 数包含缓存命中的部分。</figcaption>
-        </figure>
-        <figure id="bench">
-          <a class="shot" href="images/subscription.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看订阅测速截图">
-            <img src="images/subscription.png" alt="ChatGPT 订阅测速结果，显示本次请求的平均输出速度、耗时和输出 Token 数" width="1360" height="516" loading="lazy" fetchpriority="low">
-          </a>
-          <figcaption>用本机订阅发送一次测试请求，耗时包含启动和等待时间。</figcaption>
-        </figure>
+      <div class="preview-window">
+        <div class="gallery">
+          <figure id="speed">
+            <a class="shot" href="images/agent.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看输出速度截图">
+              <img src="images/agent.png" srcset="images/agent-small.webp 800w, images/agent.png 1800w"
+                   sizes="(max-width: 959px) 90vw, min(60vw, 790px)" fetchpriority="low"
+                   alt="输出速度曲线和最近对话。这轮用时 42.50 秒，平均每秒输出 86.6 个 Token。" width="1800" height="1105">
+            </a>
+          </figure>
+          <div class="sheets">
+            <figure id="usage" class="sheet">
+              <a class="shot" href="images/usage.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看今日用量截图">
+                <img src="images/usage.png" alt="今日用量按模型分列输入、缓存、输出和总 Token 数。输入包含缓存命中的部分。" width="1025" height="448" loading="lazy" fetchpriority="low">
+              </a>
+            </figure>
+            <figure id="bench" class="sheet">
+              <a class="shot" href="images/subscription.png" target="_blank" rel="noopener" aria-label="在新标签页放大查看订阅测速截图">
+                <img src="images/subscription.png" alt="ChatGPT 订阅测速结果。平均每秒输出 75.2 个 Token，耗时包含启动和等待时间。" width="1360" height="516" loading="lazy" fetchpriority="low">
+              </a>
+            </figure>
+          </div>
+        </div>
+        <p class="hint">演示数据 · 点击截图放大</p>
       </div>
-      <p class="hint">截图为演示数据，点击图片可放大。</p>
     </section>
 
     <section id="install" tabindex="-1" class="wrap split" aria-labelledby="install-title">

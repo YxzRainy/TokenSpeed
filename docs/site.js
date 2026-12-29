@@ -1,13 +1,17 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 
-// Keep every preview in the same grid cell. A new selection can reverse a
-// transition in progress, and the tallest caption reserves the layout.
+// The dashboard stays in place underneath both detail views.
 const switcher = document.querySelector('.switch')
 const views = [...switcher.querySelectorAll('button')]
 const gallery = document.querySelector('.gallery')
+const sheets = gallery.querySelector('.sheets')
 
 function selectView(index, animate = true) {
-  if (animate) gallery.classList.add('switching')
+  if (animate && views[index].getAttribute('aria-selected') === 'true') return
+  gallery.classList.toggle('switching', animate)
+  gallery.classList.toggle('swapping', index > 0 && views[0].getAttribute('aria-selected') === 'false')
+  // Retain the last sheet and its height while the whole surface closes.
+  if (index > 0) sheets.dataset.view = views[index].getAttribute('aria-controls')
   switcher.style.setProperty('--index', index)
   views.forEach((button, i) => {
     const active = i === index
@@ -15,11 +19,16 @@ function selectView(index, animate = true) {
     button.tabIndex = active ? 0 : -1
     button.setAttribute('aria-selected', String(active))
     panel.toggleAttribute('inert', !active)
-    panel.classList.toggle('earlier', i < index)
   })
 }
 
+const verticalTabs = matchMedia('(min-width: 960px)')
+function syncOrientation() {
+  switcher.setAttribute('aria-orientation', verticalTabs.matches ? 'vertical' : 'horizontal')
+}
 switcher.setAttribute('role', 'tablist')
+syncOrientation()
+verticalTabs.addEventListener('change', syncOrientation)
 views.forEach((button, index) => {
   const panel = document.getElementById(button.getAttribute('aria-controls'))
   button.id = panel.id + '-tab'
@@ -28,11 +37,14 @@ views.forEach((button, index) => {
   panel.setAttribute('aria-labelledby', button.id)
   button.addEventListener('click', () => selectView(index))
   button.addEventListener('keydown', event => {
+    const key = verticalTabs.matches
+      ? ({ ArrowUp: 'ArrowLeft', ArrowDown: 'ArrowRight' }[event.key] || event.key)
+      : event.key
     const next = {
       ArrowLeft: (index + views.length - 1) % views.length,
       ArrowRight: (index + 1) % views.length,
       Home: 0, End: views.length - 1,
-    }[event.key]
+    }[key]
     if (next === undefined || event.altKey || event.ctrlKey || event.metaKey) return
     event.preventDefault()
     selectView(next)
@@ -94,7 +106,7 @@ if (typeof viewer.showModal === 'function') {
   })
   for (const shot of gallery.querySelectorAll('.shot')) {
     const panel = shot.closest('figure')
-    const label = document.getElementById(panel.getAttribute('aria-labelledby')).textContent.trim()
+    const label = document.getElementById(panel.id + '-label').textContent.trim()
     const thumb = shot.querySelector('img')
     const updateImage = () => {
       const ready = thumb.naturalWidth > 0
